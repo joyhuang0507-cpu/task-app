@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>任務清單</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    li { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2>📋 任務清單</h2>
+
+<input id="taskInput" placeholder="輸入任務">
+<button onclick="addTask()">新增</button>
+
+<ul id="list"></ul>
+
+<script>
+  const taskInput = document.getElementById("taskInput");
+  const list = document.getElementById("list");
+
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+  function render() {
+    list.innerHTML = "";
+    tasks.forEach((task, i) => {
+      const li = document.createElement("li");
+      li.textContent = task;
+      li.onclick = () => {
+        tasks.splice(i, 1);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+        render();
+      };
+      list.appendChild(li);
+    });
+  }
+
+  function addTask() {
+    const text = taskInput.value.trim();
+    if (!text) return;
+
+    tasks.push(text);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    taskInput.value = "";
+    render();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
